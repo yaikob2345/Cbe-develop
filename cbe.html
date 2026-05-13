@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBE Receipt 100% Match</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --cbe-purple: #9c27b0;
+            --cbe-gold: #b8905c;
+            --bg-gray: #757575;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Input Form */
+        .input-form {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .input-form input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .update-btn {
+            background: var(--cbe-purple);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Main UI Container */
+        .receipt-card {
+            background: #fff;
+            width: 100%;
+            max-width: 360px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.5);
+        }
+
+        /* Header with 100% matching SVG icons */
+        .header {
+            background-color: var(--cbe-purple);
+            color: white;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-shield {
+            background: white;
+            padding: 8px;
+            border-radius: 10px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-title h3 { margin: 0; font-size: 19px; font-weight: 500; }
+        .header-title p { margin: 0; font-size: 14px; opacity: 0.85; }
+
+        .header-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-actions svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+            cursor: pointer;
+        }
+
+        /* Content */
+        .content { padding: 20px; }
+
+        .label {
+            color: #757575;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .message-text {
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: #212121;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .qr-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .view-btn {
+            background-color: var(--cbe-gold);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Footer with Circular Logo 1416_2.jpg */
+        .footer {
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .circle-logo {
+            background: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .circle-logo img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+        }
+
+        .footer-info h4 { margin: 0; color: #37474f; font-size: 15px; }
+        .footer-info p { margin: 0; color: #90a4ae; font-size: 11.5px; }
+    </style>
+</head>
+<body>
+
+    <div class="input-form">
+        <input type="text" id="senderIn" placeholder="Sender Full Name">
+        <input type="text" id="receiverIn" placeholder="Receiver Full Name">
+        <input type="number" id="amountIn" placeholder="Amount (ETB)">
+        <button class="update-btn" onclick="updateUI()">Update Receipt</button>
+    </div>
+
+    <div class="receipt-card">
+        <div class="header">
+            <!-- First Icon: Shield/Success -->
+            <div class="icon-shield">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L4 5V11C4 16.19 7.41 21.05 12 22.25C16.59 21.05 20 16.19 20 11V5L12 2ZM10 15.5L6.5 12L7.91 10.59L10 12.67L16.09 6.58L17.5 8L10 15.5Z" fill="#9c27b0"/>
+                </svg>
+            </div>
+            <div class="header-title">
+                <h3>Thank You!</h3>
+                <p>Success</p>
+            </div>
+            <div class="header-actions">
+                <!-- Share Icon -->
+                <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
+                <!-- Download Icon -->
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                <!-- Close/X Icon -->
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="label">Message</div>
+            <div class="message-text" id="msg-box"></div>
+
+            <div class="qr-section">
+                <div id="qrcode"></div>
+            </div>
+
+            <button class="view-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                View Receipt
+            </button>
+        </div>
+
+        <div class="footer">
+            <div class="circle-logo">
+                <img src="cc.png" alt="CBE">
+            </div>
+            <div class="footer-info">
+                <h4>Commercial Bank of Ethiopia</h4>
+                <p>The Bank You can always Rely on!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateUI() {
+            const sender = document.getElementById('senderIn').value.toUpperCase() || "SENDER NAME";
+            const receiver = document.getElementById('receiverIn').value || "Receiver Name";
+            const amt = parseFloat(document.getElementById('amountIn').value) || 0;
+
+            // Calculations based on 1415.jpg image reference
+            const commission = 0.50;
+            const vat = 0.08;
+            const disaster = 0.03;
+            const total = amt + commission + vat + disaster;
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-');
+            const txID = "FT" + Math.floor(Math.random() * 10000000000);
+
+            const msg = `ETB ${amt.toFixed(2)} debited from ${sender} for ${receiver} on ${dateStr} with transaction ID: ${txID}. Total Amount Debited ETB ${total.toFixed(2)} with commission of ETB ${commission.toFixed(2)} , 15% VAT of ETB${vat.toFixed(2)} and 5% Disaster Fund ofETB${disaster.toFixed(2)}.`;
+
+            document.getElementById('msg-box').innerText = msg;
+
+            // Clear and Regenerate QR
+            const qrDiv = document.getElementById("qrcode");
+            qrDiv.innerHTML = "";
+            new QRCode(qrDiv, {
+                text: msg,
+                width: 175,
+                height: 175,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.M
+            });
+        }
+
+        window.onload = updateUI;
+    </script>
+</body>
+</html>
